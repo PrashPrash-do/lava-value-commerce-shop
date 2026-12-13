@@ -19,7 +19,7 @@ const Hero = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button 
-                size="lg" 
+                size="lg" onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })} 
                 className="bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-black font-semibold px-8 py-4 text-lg transform hover:scale-105 transition-all duration-200"
               >
                 Shop Now
@@ -27,7 +27,7 @@ const Hero = () => {
               <Button 
                 variant="outline" 
                 size="lg"
-                className="border-2 border-white text-white hover:bg-white hover:text-blue-900 px-8 py-4 text-lg transition-all duration-200"
+                className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-blue-900 px-8 py-4 text-lg transition-all duration-200"
               >
                 View Categories
               </Button>
