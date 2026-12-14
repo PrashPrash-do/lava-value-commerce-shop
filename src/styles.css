@@ -48,3 +48,9 @@ dialog[open]{animation:in .35s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{trans
 .fly{position:fixed;z-index:20;width:18px;height:18px;border-radius:50%;background:var(--hot);pointer-events:none}
 @media(max-width:600px){.bar{flex-wrap:wrap}.bar input{order:3;max-width:none;flex-basis:100%}.bag{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}[data-reveal]{opacity:1;translate:0}}
+.ring{position:absolute;right:clamp(0px,4vw,80px);top:50%;translate:0 -50%;width:min(44%,520px);height:340px;perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none}
+.ring:active{cursor:grabbing}.turn,.auto{position:absolute;inset:0;transform-style:preserve-3d}.auto{animation:spin 24s linear infinite}@keyframes spin{to{transform:rotateY(360deg)}}
+.ring figure{position:absolute;left:calc(50% - 80px);top:65px;width:160px;height:200px;margin:0;border-radius:22px;background:var(--tone);color:var(--ink);display:grid;justify-items:center;align-content:center;backface-visibility:hidden;transform:rotateY(calc(var(--i) * 60deg)) translateZ(200px)}
+.ring .art{width:120px;height:130px}.ring figcaption{font-weight:800}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,1.2,.4,1)}
+@media(max-width:900px){.ring{position:relative;right:auto;top:auto;translate:0;width:100%;height:270px;margin-top:24px;scale:.8}}

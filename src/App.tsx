@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import Ring from './Ring';
+import { glide } from './glide';
 import Art from './Art';
 import { products, inr, FREE_SHIPPING, type Product } from './data';
 import { useReveal } from './useReveal';
@@ -57,6 +60,7 @@ export default function App() {
           <p>Six everyday picks for your desk, ears and kitchen.</p>
           <a className="btn" href="#shop">Browse the shop</a>
           <small>Demo store. No real orders or payments.</small>
+          <Ring />
         </section>
 
         <div className="marquee" aria-hidden="true"><div>{[0, 1].map((k) => <span key={k}>Free delivery over {inr(FREE_SHIPPING)} <i>●</i> Save items for later <i>●</i> Your cart stays put <i>●</i> </span>)}</div></div>
@@ -64,12 +68,12 @@ export default function App() {
         <section id="shop" className="shop">
           <h2 data-reveal>Shop everything</h2>
           <div className="tools">
-            <div role="group" aria-label="Category">{cats.map((c) => <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)}>{c}{c === 'Saved' && saved.length ? ` (${saved.length})` : ''}</button>)}</div>
-            <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+            <div role="group" aria-label="Category">{cats.map((c) => <button key={c} aria-pressed={cat === c} onClick={() => glide(() => flushSync(() => setCat(c)))}>{c}{c === 'Saved' && saved.length ? ` (${saved.length})` : ''}</button>)}</div>
+            <select aria-label="Sort" value={sort} onChange={(e) => { const v = e.target.value; glide(() => flushSync(() => setSort(v))); }}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
           </div>
           <div className="grid">
             {shown.map((p, i) => (
-              <article key={p.id} data-reveal style={{ '--tone': p.tone, transitionDelay: `${(i % 3) * 90}ms` } as React.CSSProperties}
+              <article key={p.id} data-reveal style={{ viewTransitionName: `p${p.id}`, '--tone': p.tone, transitionDelay: `${(i % 3) * 90}ms` } as React.CSSProperties}
                 onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--rx', `${((e.clientY - r.y) / r.height - .5) * -7}deg`); e.currentTarget.style.setProperty('--ry', `${((e.clientX - r.x) / r.width - .5) * 7}deg`); }}
                 onPointerLeave={(e) => { e.currentTarget.style.setProperty('--rx', '0deg'); e.currentTarget.style.setProperty('--ry', '0deg'); }}>
                 <div className="stage">
