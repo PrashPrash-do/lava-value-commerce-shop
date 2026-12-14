@@ -1,10 +1,11 @@
-# LavaValue Shop
+# LavaValue
 
-Demo online store with search, categories, wishlist and cart. No real orders or payments.
+Demo online store: search, filters, sort, saved items, a persistent cart and animated product art.
 
-Built with React, TypeScript, Vite and Tailwind CSS.
+Built with React, TypeScript and Vite. Plain CSS, self-hosted fonts.
 
-    npm install
-    npm run dev
-
-Deploy: import this repo in Netlify; `netlify.toml` holds the settings.
+```sh
+npm install
+npm run dev
+npm run build
+```
