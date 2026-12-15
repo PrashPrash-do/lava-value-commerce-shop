@@ -54,3 +54,19 @@ dialog[open]{animation:in .35s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{trans
 .ring .art{width:120px;height:130px}.ring figcaption{font-weight:800}
 ::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,1.2,.4,1)}
 @media(max-width:900px){.ring{position:relative;right:auto;top:auto;translate:0;width:100%;height:270px;margin-top:24px;scale:.8}}
+
+/* Photos */
+.stage .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}article:hover .photo{transform:scale(1.08)}
+.stage>.off,.stage>.heart{z-index:1}
+.ring figure{overflow:hidden;align-content:stretch;grid-template-rows:1fr auto;justify-items:stretch;text-align:center}.ring .photo{width:100%;height:158px;object-fit:cover}.ring figcaption{padding:8px}
+footer small{display:block;margin-top:10px;opacity:.7;font-size:.8rem}
+/* Spotlight card: a glow and a lit edge follow the pointer */
+article{position:relative;border:1px solid #eee0d6}
+article::after{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),var(--hot),var(--sun) 40%,transparent 70%);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+article:hover::after{opacity:1}
+/* Shimmer button */
+.btn{position:relative;overflow:hidden;isolation:isolate}.btn::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgb(255 255 255/.75) 50%,transparent 65%) 0 0/250% 100%;animation:shimmer 2.8s linear infinite}@keyframes shimmer{from{background-position:150% 0}to{background-position:-100% 0}}
+/* Bento grid with a border beam around the featured deal */
+@property --beam{syntax:'<angle>';initial-value:0deg;inherits:false}
+@media(min-width:1000px){.grid.bento{grid-template-columns:repeat(3,1fr)}.bento article:first-child{grid-area:span 2/span 2;display:flex;flex-direction:column}.bento article:first-child .stage{flex:1;aspect-ratio:auto;min-height:420px}.bento article:first-child h3{font-size:2rem}}
+.bento article:first-child::before{content:'';position:absolute;inset:-3px;border-radius:31px;padding:3px;background:conic-gradient(from var(--beam),transparent 0 75%,var(--sun) 87%,var(--hot),transparent);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:beam 4s linear infinite;pointer-events:none}@keyframes beam{to{--beam:360deg}}

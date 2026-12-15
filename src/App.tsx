@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Ring from './Ring';
 import { glide } from './glide';
-import Art from './Art';
+import Photo, { photos } from './Photo';
 import { products, inr, FREE_SHIPPING, type Product } from './data';
 import { useReveal } from './useReveal';
 
@@ -71,13 +71,13 @@ export default function App() {
             <div role="group" aria-label="Category">{cats.map((c) => <button key={c} aria-pressed={cat === c} onClick={() => glide(() => flushSync(() => setCat(c)))}>{c}{c === 'Saved' && saved.length ? ` (${saved.length})` : ''}</button>)}</div>
             <select aria-label="Sort" value={sort} onChange={(e) => { const v = e.target.value; glide(() => flushSync(() => setSort(v))); }}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
           </div>
-          <div className="grid">
+          <div className={`grid${cat === 'All' && !query && sort === 'featured' ? ' bento' : ''}`}>
             {shown.map((p, i) => (
               <article key={p.id} data-reveal style={{ viewTransitionName: `p${p.id}`, '--tone': p.tone, transitionDelay: `${(i % 3) * 90}ms` } as React.CSSProperties}
-                onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--rx', `${((e.clientY - r.y) / r.height - .5) * -7}deg`); e.currentTarget.style.setProperty('--ry', `${((e.clientX - r.x) / r.width - .5) * 7}deg`); }}
+                onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--rx', `${((e.clientY - r.y) / r.height - .5) * -7}deg`); e.currentTarget.style.setProperty('--ry', `${((e.clientX - r.x) / r.width - .5) * 7}deg`); e.currentTarget.style.setProperty('--mx', `${e.clientX - r.x}px`); e.currentTarget.style.setProperty('--my', `${e.clientY - r.y}px`); }}
                 onPointerLeave={(e) => { e.currentTarget.style.setProperty('--rx', '0deg'); e.currentTarget.style.setProperty('--ry', '0deg'); }}>
                 <div className="stage">
-                  <Art name={p.art} />
+                  <Photo name={p.art} alt={p.name} width={900} />
                   <button className="heart" aria-pressed={saved.includes(p.id)} aria-label={`Save ${p.name}`} onClick={() => setSaved((s) => s.includes(p.id) ? s.filter((x) => x !== p.id) : [...s, p.id])}>♥</button>
                   <span className="off">{Math.round((1 - p.price / p.was) * 100)}% off</span>
                 </div>
@@ -90,7 +90,7 @@ export default function App() {
           {!shown.length && <p className="empty">{cat === 'Saved' ? 'Tap the heart on a product to save it here.' : 'Nothing matches that. Try a shorter word.'}</p>}
         </section>
       </main>
-      <footer>LavaValue is a portfolio demo built by Prashanth Gowda S.</footer>
+      <footer>LavaValue is a portfolio demo built by Prashanth Gowda S.<small>Photos from Unsplash by {Object.values(photos).map((p) => p[1]).join(', ')}. They illustrate the kind of product, not an exact model.</small></footer>
 
       <dialog ref={drawer} aria-label="Your cart" onClose={() => setOpen(false)} onClick={(e) => e.target === drawer.current && setOpen(false)}>
         <div className="panel">

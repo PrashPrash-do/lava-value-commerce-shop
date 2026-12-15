@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import Art from './Art';
+import Photo from './Photo';
 import { products, inr } from './data';
 
 /** An endless 3D carousel. Drag it, or let it turn on its own. */
@@ -14,7 +14,7 @@ export default function Ring() {
       <div ref={spin} className="turn">
         <div className="auto">
           {products.map((p, i) => (
-            <figure key={p.id} style={{ '--i': i, '--tone': p.tone } as React.CSSProperties}><Art name={p.art} /><figcaption>{inr(p.price)}</figcaption></figure>
+            <figure key={p.id} style={{ '--i': i, '--tone': p.tone } as React.CSSProperties}><Photo name={p.art} alt="" width={400} /><figcaption>{inr(p.price)}</figcaption></figure>
           ))}
         </div>
       </div>
